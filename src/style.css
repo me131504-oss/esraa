@@ -1,0 +1,51 @@
+@font-face {
+  font-family: 'Aref Ruqaa';
+  src: url('./assets/aref-ruqaa-arabic-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Amiri';
+  src: url('./assets/amiri-arabic-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+}
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+/* Read by screen readers; becomes visible only if WebGL is unavailable. */
+.poem {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.fallback canvas { display: none; }
+.fallback .poem {
+  position: static;
+  width: auto;
+  height: 100%;
+  clip-path: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #f3c3b2;
+  font: 400 clamp(20px, 5vw, 34px) / 2.1 'Amiri', serif;
+}
+.fallback h1 { font: 700 2.6em / 1.4 'Aref Ruqaa', serif; margin: 0 0 0.3em; }
+.poem p { margin: 0; }
